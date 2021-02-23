@@ -2,7 +2,7 @@
 
 ## Instalace
 1. Stáhněte zip archiv
-[zde](https://github.com/proarc/proarc-client/releases/download/v0.1.0-beta/proarc-frontend.zip)
+[zde](https://github.com/proarc/proarc-client/releases/download/v1.0.3/proarc.zip)
 
 2. Obsah archivu nahrajte do složky, na kterou máte nasměrovaný web server s doménou pro klienta.
 
@@ -12,16 +12,83 @@ Ve složce `/assets/` vytvořte složku `shared`, kde budete mít všechny vlast
 
 ### globals.js
 
-V souboru u `/assets/shared/globals.js` nastavte proměnné
-1. **APP_GLOBAL.proarc_backend_url** URL ProArcu, např. "http://krameriustest.inovatika.cz/proarc-silvarium"
-2. **APP_GLOBAL.ga** Google Analytics Tracking Id, např. "UA-159265713-1"
+V souboru u `/assets/shared/globals.js` nastavte hodnoty
+* **APP_GLOBAL.proarcUrl** URL ProArcu, např. "http://proarc.inovatika.dev/api"
+* **APP_GLOBAL.ga** Google Analytics Tracking Id, např. "UA-159265713-1"
+
+Následující hodnoty nejsou povinné. Všechny mají své výchozí hodnoty.
+
+* **APP_GLOBAL.exports** seznam dostupných exportů 
+* **APP_GLOBAL.organizations** seznam dostupných organizací 
+* **APP_GLOBAL.models** seznam dostupných modelů 
+* **APP_GLOBAL.defaultModel** výchozí model
+* **APP_GLOBAL.showCommentEditor** zobrazovat editor s poznámkou
+* **APP_GLOBAL.defaultModel** výchozí model
+* **APP_GLOBAL.pageTypes** seznam typů stránky
+* **APP_GLOBAL.topPageTypes** seznam výchozích preferovaných typů stránky
+* **APP_GLOBAL.languages** seznam jazyků
+* **APP_GLOBAL.topLanguages** seznam výchozích preferovaných jazyků
+* **APP_GLOBAL.locations** seznam míst uložení
+* **APP_GLOBAL.topLocations** seznam výchozích preferovaných míst uložení
+* **APP_GLOBAL.identifiers** seznam identifikátorů
+* **APP_GLOBAL.topIdentifiers** seznam výchozích preferovaných identifikátorů
+
 
 ### Příklad konfigurace
 
 ```
 var APP_GLOBAL = {
-  proarc_backend_url: "http://krameriustest.inovatika.cz/proarc-silvarium",
-  ga: "UA-159265713-1"
+    proarcUrl: "http://proarc.inovatika.dev/api",   
+    ga: "UA-159265713-1",
+    exports:[
+        'datastream_full',
+        'datastream_raw',
+        'kramerius',
+        'archive',
+        'ndk_psp',
+        'cejsh',
+        'crossref'
+    ],
+    organizations: [
+        'ABA007',
+        'BOA001',
+        'ABA010',
+        'ABA012',
+        'HKA001',
+        'ABE301',
+        'ABG001',
+        'ABD068',
+        'ABD103',
+        'PAG001',
+        'JIG001',
+        "Inovatika"
+    ],
+    models: [
+        'model:ndkmonographvolume',
+        'model:ndkmonographtitle',
+        'model:ndkmonographsupplement',
+        'model:ndkperiodical',
+        'model:ndkperiodicalvolume',
+        'model:ndkperiodicalissue',
+        'model:ndkperiodicalsupplement',
+        'model:ndkarticle',
+        'model:ndkpicture',
+        'model:ndkchapter',
+        'model:ndkmap',
+        'model:ndksheetmusic',
+        'model:ndkpage',
+        'model:page'
+    ],
+    defaultModel: 'model:ndkmonographvolume',
+    showCommentEditor: false,
+    topPageTypes: [
+        'normalPage',
+        'blank'
+    ],
+    topLanguages: ['cze', 'ger', 'lat'],
+    languages: ['cze', 'eng', 'fre', 'heb', 'ita', 'pol', 'por', 'rus', 'gre', 'slo', 'grc', 'spa', 'mul', 'zxx'],
+    topLocations: ['BOA001', 'ABA000'],
+    identifiers: [ 'barcode', 'issn', 'isbn', 'ccnb', 'uuid', 'urnnbn', 'oclc', 'sysno', 'permalink', 'sici', 'id', 'localId'],
 }
 ```
 
