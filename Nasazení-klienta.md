@@ -2,7 +2,7 @@
 
 ## Instalace
 1. Stáhněte zip archiv
-[zde](https://github.com/proarc/proarc-client/releases/download/v1.0.3/proarc.zip)
+[zde](https://github.com/proarc/proarc-client/releases/download/v1.0.4/proarc.zip)
 
 2. Obsah archivu nahrajte do složky, na kterou máte nasměrovaný web server s doménou pro klienta.
 
@@ -23,7 +23,6 @@ Následující hodnoty nejsou povinné. Všechny mají své výchozí hodnoty.
 * **APP_GLOBAL.models** seznam dostupných modelů 
 * **APP_GLOBAL.defaultModel** výchozí model
 * **APP_GLOBAL.showCommentEditor** zobrazovat editor s poznámkou
-* **APP_GLOBAL.defaultModel** výchozí model
 * **APP_GLOBAL.pageTypes** seznam typů stránky
 * **APP_GLOBAL.topPageTypes** seznam výchozích preferovaných typů stránky
 * **APP_GLOBAL.languages** seznam jazyků
