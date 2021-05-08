@@ -2,7 +2,7 @@
 
 ## Instalace
 1. Stáhněte zip archiv
-[zde](https://github.com/proarc/proarc-client/releases/download/v1.0.4/proarc.zip)
+[zde](https://github.com/proarc/proarc-client/releases/download/v1.0.6/proarc.zip)
 
 2. Obsah archivu nahrajte do složky, na kterou máte nasměrovaný web server s doménou pro klienta.
 
@@ -20,7 +20,7 @@ Následující hodnoty nejsou povinné. Všechny mají své výchozí hodnoty.
 
 * **APP_GLOBAL.exports** seznam dostupných exportů 
 * **APP_GLOBAL.organizations** seznam dostupných organizací 
-* **APP_GLOBAL.models** seznam dostupných modelů 
+* **APP_GLOBAL.models** seznam dostupných modelů (nevyplňuje, pokud chcete všechny) 
 * **APP_GLOBAL.defaultModel** výchozí model
 * **APP_GLOBAL.showCommentEditor** zobrazovat editor s poznámkou
 * **APP_GLOBAL.pageTypes** seznam typů stránky
@@ -31,7 +31,7 @@ Následující hodnoty nejsou povinné. Všechny mají své výchozí hodnoty.
 * **APP_GLOBAL.topLocations** seznam výchozích preferovaných míst uložení
 * **APP_GLOBAL.identifiers** seznam identifikátorů
 * **APP_GLOBAL.topIdentifiers** seznam výchozích preferovaných identifikátorů
-
+* **APP_GLOBAL.showWorkflow** zobrazovat záměry v navbaru
 
 ### Příklad konfigurace
 
@@ -80,6 +80,7 @@ var APP_GLOBAL = {
     ],
     defaultModel: 'model:ndkmonographvolume',
     showCommentEditor: false,
+    showWorkflow: true,
     topPageTypes: [
         'normalPage',
         'blank'
