@@ -2,7 +2,7 @@
 
 ## Instalace
 1. Stáhněte zip archiv
-[zde](https://github.com/proarc/proarc-client/releases/download/v1.0.8/proarc-frontend.zip)
+[zde](https://github.com/proarc/proarc-client/releases/download/v1.0.9/proarc-frontend.zip)
 
 2. Obsah archivu nahrajte do složky, na kterou máte nasměrovaný web server s doménou pro klienta.
 
