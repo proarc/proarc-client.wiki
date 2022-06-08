@@ -32,6 +32,7 @@ Následující hodnoty nejsou povinné. Všechny mají své výchozí hodnoty.
 * **APP_GLOBAL.identifiers** seznam identifikátorů
 * **APP_GLOBAL.topIdentifiers** seznam výchozích preferovaných identifikátorů
 * **APP_GLOBAL.showWorkflow** zobrazovat záměry v navbaru
+* **APP_GLOBAL.pagePositions** seznam pozice stran  
 
 ### Příklad konfigurace
 
@@ -114,6 +115,7 @@ var APP_GLOBAL = {
     languages: ['cze', 'eng', 'fre', 'heb', 'ita', 'pol', 'por', 'rus', 'gre', 'slo', 'grc', 'spa', 'mul', 'zxx'],
     topLocations: ['BOA001', 'ABA000'],
     identifiers: [ 'barcode', 'issn', 'isbn', 'ccnb', 'uuid', 'urnnbn', 'oclc', 'sysno', 'permalink', 'sici', 'id', 'localId'],
+    pagePositions: [ 'left_right', 'right_left', 'left', 'right', 'singlePage', 'right_left']
 }
 ```
 
