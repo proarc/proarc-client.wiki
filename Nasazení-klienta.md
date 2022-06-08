@@ -115,7 +115,7 @@ var APP_GLOBAL = {
     languages: ['cze', 'eng', 'fre', 'heb', 'ita', 'pol', 'por', 'rus', 'gre', 'slo', 'grc', 'spa', 'mul', 'zxx'],
     topLocations: ['BOA001', 'ABA000'],
     identifiers: [ 'barcode', 'issn', 'isbn', 'ccnb', 'uuid', 'urnnbn', 'oclc', 'sysno', 'permalink', 'sici', 'id', 'localId'],
-    pagePositions: [ 'left_right', 'right_left', 'left', 'right', 'singlePage', 'right_left']
+    pagePositions: [ 'left_right', 'right_left', 'left', 'right', 'singlePage']
 }
 ```
 
