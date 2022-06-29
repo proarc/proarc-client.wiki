@@ -41,13 +41,16 @@ var APP_GLOBAL = {
     proarcUrl: "http://proarc.inovatika.dev/api",   
     ga: "UA-159265713-1",
     exports:[
+
+        'archive',
+        'archive_stt',
+        'kramerius',
+        'ndk_psp',
         'datastream_full',
         'datastream_raw',
-        'kramerius',
-        'archive',
-        'ndk_psp',
         'cejsh',
-        'crossref'
+        'crossref',
+        'kwis'
     ],
     organizations: [
         'ABA007',
