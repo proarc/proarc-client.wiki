@@ -18,12 +18,6 @@ ProArc produkuje data kompatibilní se systémem **Kramerius** a podporuje publi
 Archivační část řešení je vytvářena s ohledem na standardy pro dlouhodobou archivaci. 
 Systém je produkčně nasazen v **Digitalizačním centru Knihovny AV ČR**, v Moravské zemské knihovně, ve Studijní a vědecké knihovně v Hradci Králové, v Městské knihovně v Praze, Národním Muzeu a dalších institucích.
 
-### Financování
-Financování vývoje je průběžně hrazeno zejména díky podpoře z dotačních programů Ministerstva kultury ČR NAKI a VISK.
-
-### Zapojení
-V případě, že bude mít některá organizace zájem o rozšíření ProArcu/Krameria a začlenění nové funkcionality do hlavní vývojové větve systému,  musí se specifikací zadání souhlasit vývojový tým.  
-
 ### Funkcionality systému
 **ProArc je systém pro**
   * vznik a editaci záznamů kompatibilních se standardy Národní digitální knihovny a s digitální knihovnou v systému Kramerius
@@ -51,3 +45,6 @@ V případě, že bude mít některá organizace zájem o rozšíření ProArcu/
 
 **Systémy, které navazují nebo poskytují dostupnou funkcionalitu**
   * Systém Kramerius https://github.com/ceskaexpedice/kramerius
+
+### Financování
+Financování vývoje je průběžně hrazeno zejména díky podpoře z dotačních programů Ministerstva kultury ČR NAKI a VISK.
