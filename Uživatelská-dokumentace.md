@@ -39,4 +39,4 @@ Příručka popisuje výhradně práci v uživatelském prostředí, tzv. klient
 
   * Dokumentace verze 1.0 [PDF](https://drive.google.com/file/d/0B_yPKwM70Ky1OFdMM0h4SGZobkk/view?usp=sharing)
 
-  * Dokumentace k opravným programům  - [Dokumentace ke korekčnímu nástroji pro NDK export (issue 280, 290, 291)](DokumentaceMetsCorrector)
+  * Dokumentace k opravným programům  - [Dokumentace ke korekčnímu nástroji pro NDK export (issue 280, 290, 291)](https://github.com/proarc/proarc/wiki/Manual/DokumentaceMetsCorrector)
