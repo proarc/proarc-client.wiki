@@ -19,7 +19,7 @@ V souboru u `/assets/shared/globals.js` nastavte hodnoty
 Následující hodnoty nejsou povinné. Všechny mají své výchozí hodnoty.
 
 * **APP_GLOBAL.exports** seznam dostupných exportů 
-* **APP_GLOBAL.organizations** seznam dostupných organizací 
+* **APP_GLOBAL.organizations** seznam dostupných organizací ([Dokumentace](https://docs.google.com/spreadsheets/d/1dTwirnEImuZ5WNGPUFtyLIIQa_T1yeqPeByFuF3SkpU/edit?usp=sharing) dostupných exportů s vazbou na modely)
 * **APP_GLOBAL.models** seznam dostupných modelů (nevyplňuje, pokud chcete všechny) 
 * **APP_GLOBAL.defaultModel** výchozí model
 * **APP_GLOBAL.showCommentEditor** zobrazovat editor s poznámkou
