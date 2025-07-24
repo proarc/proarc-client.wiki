@@ -1,53 +1,67 @@
 # ProArc
 
-### Novinky ###
-Poslední vydané stabilní verze:
-* [Jádro 4.1.6](https://github.com/proarc/proarc/releases/tag/v4.1.6)
-* [Klient 2.2.4](https://github.com/proarc/proarc-client/releases/tag/v2.2.4)
+ProArc je open-source systém pro tvorbu popisných, technických a administrativních metadat pro digitalizované i born-digital dokumenty. Podporuje [standardy Národní digitální knihovny (NDK)](https://standardy.ndk.cz/) a produkuje data kompatibilní se systémem [Kramerius](https://github.com/ceskaexpedice/kramerius).
 
-Poslední vydané vývojové verze:
-* [Jádro 4.2.4](https://github.com/proarc/proarc/releases/tag/v4.2.4)
-* [Klient 2.3.3](https://github.com/proarc/proarc-client/releases/tag/v2.3.3)
+Systém je volně dostupný pod licencí [GNU GPLv3](https://github.com/proarc/proarc/blob/master/LICENSE.txt) a skládá se z:
 
-## ProArc - produkční a archivační systém ##
+- [jádra](https://github.com/proarc/proarc/) ([technická dokumentace](https://github.com/proarc/proarc/wiki)),
+- [klientské aplikace](https://github.com/proarc/proarc-client/) ([technická dokumentace](https://github.com/proarc/proarc-client/wiki)).
 
-### Stručný popis
-ProArc je systém pro produkci digitálních dokumentů a jejich archivaci. 
-Využití stejného produkčního a archivačního nástroje pomůže rozšířit interoperabilitu a sdílení dat mezi jednotlivými digitalizačními projekty. ProArc umožní rychlou částečně automatizovanou produkci digitálních dokumentů zahrnující popisná, strukturální a archivační metadata i OCR/ALTO. Systém je volně dostupný pod licencí [GNU GPLv3](https://github.com/proarc/proarc/blob/master/LICENSE.txt) a skládá se z [jádra](https://github.com/proarc/proarc/) a [klientské aplikace](https://github.com/proarc/proarc-client/).  
-Dokumentace aplikace je dostupná na [wiki](https://github.com/proarc/proarc/wiki). 
+**Poslední stabilní verze**
+* [Jádro 4.2.9](https://github.com/proarc/proarc/releases/tag/v4.2.9)
+* [Klient 2.3.5](https://github.com/proarc/proarc-client/releases/tag/v2.3.5)
 
-ProArc produkuje data kompatibilní se systémem **Kramerius** a podporuje publikované standardy Národní knihovny ČR pro digitalizaci http://www.ndk.cz/standardy-digitalizace/metadata.
+## Podporované typy dokumentů
+Systém v současnosti podporuje popis a zpracování:
+- periodik,
+- monografií,
+- zvukových dokumentů (gramofonové desky, fonografické válečky),
+- elektronických periodik a monografií,
+- starých tisků, včetně konvolutů.
 
-Archivační část řešení je vytvářena s ohledem na standardy pro dlouhodobou archivaci. 
-Systém je produkčně nasazen v **Digitalizačním centru Knihovny AV ČR**, v Moravské zemské knihovně, ve Studijní a vědecké knihovně v Hradci Králové, v Městské knihovně v Praze, Národním Muzeu a dalších institucích.
+## Funkcionality systému
+- Evidence digitalizačního workflow.
+- Import skenů, konverze do JPG2000, prioritizace importu, správa zařízení.
+- Generování UUID
+- Popis skenů a celého dokumentu s uživatelsky volitelným nastavením obrazovek.
+- Převedení katalogizačního záznamu MARC → MODS, editace metadat.
+- Vyhledávání v metadatech.
+- Kontrolní a validační mechanismy přímo v uživatelském rozhraní.
+- Různé druhy exportů (FOXML, NDK PSP, Archivní export, BagIt), přímé importy do připojeného systému Kramerius.
+- Podpora stávajících datových modelů systému Kramerius.
+- Import NDK PSP nebo FOXML ze systému Kramerius.
+- Možnost nahrazovat jednotlivé datastreamy (možnost výměny jednotlivých stran se zachováním UUID).
+- Rozšířená komunikace s resolverem URN:NBN (možnost deaktivace, registrace následovníka dokumentu apod.).
+- Tvorba nového ALTO/OCR pomocí [Projektu PERO OCR](https://pero-ocr.fit.vutbr.cz/index).
+- Převod PDF dokumentů do archivního formátu PDF/A.
+- Doplnění odkazu na digitalizovaný dokument do knihovního katalogu.
+- Volitelná barevnost aplikace.
 
-### Funkcionality systému
-**ProArc je systém pro**
-  * vznik a editaci záznamů kompatibilních se standardy Národní digitální knihovny a s digitální knihovnou v systému Kramerius
-  * vytváření a archivaci záznamů a digitálních objektů
+## Technologie
 
-**Funkcionalita systému:**
-
-  * Podporuje stavající datové modely systému Kramerius.
-  * Umožňuje editaci metadat.
-  * Podporuje dávkové/hromadné úpravy.
-  * Umožňuje vytváření zcela nových objektů.
-  * Podporuje přebírání dat z externích systémů (Aleph/RDCZ/...).
-  * Fedora objekt integruje metadata a digitalni obsah
-  * Generuje UUID.
-  * Umožňuje vyhledávání v metadatech.
-  * Umožňuje rozšíření o dalších datové modely.
-  * Podporuje standardy NK ČR (plná podpora MODS, příprava podpory ADM a TECH metadat).
-
-**Technologie**
-
-  * open source code
+  * Open-source řešení (licence GNU GPLv3)
   * Fedora Commons repository >> Akubra
   * Java
   * PostgreSQL
+  * Kakadu - použití pro vytvoření JPG2000. Pro jeho získání pro nekomerční účely je možné kontaktovat Národní knihovnu ČR (Ing. Petr Kukač, petr.kukac@nkp.cz)
 
 **Systémy, které navazují nebo poskytují dostupnou funkcionalitu**
   * Systém Kramerius https://github.com/ceskaexpedice/kramerius
 
-### Financování
+## Financování
 Financování vývoje je průběžně hrazeno zejména díky podpoře z dotačních programů Ministerstva kultury ČR NAKI a VISK.
+
+## Kontakt a zapojení
+**Dotazy/chyby/návrhy na rozvoj/nedostatky dokumentace  je možné hlásit prostřednictvím GitHub issues**: https://github.com/proarc/proarc-client/issues  
+
+**E-mailová skupina pro uživatele** sloužící k zasílání přehledu novinek: https://groups.google.com/g/proarc-users/about 
+
+Členy vývojového týmu jsou zástupci Knihovny AV ČR, Moravské zemské knihovny v Brně, Studijní a vědecké knihovny v Hradci Králové a městské knihovně v Praze
+
+**Hlavní kontakt**: info@proarc.cz
+
+Vývoj projektu koordinuje Knihovna Akademie věd spolu s Národní knihovnou ČR a Moravskou zemskou knihovnou v Brně. 
+- Ing. Martin Lhoták, Knihovna AV ČR, lhotak@knav.cz.
+- Ing. Petr Kukač, Národní knihovna ČR, petr.kukac@nkp.cz.
+- Ing. Petr Žabička, Moravská zemská knihovna v Brně, petr.zabicka@mzk.cz
+
