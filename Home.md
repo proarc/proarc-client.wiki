@@ -61,7 +61,7 @@ Financování vývoje je průběžně hrazeno zejména díky podpoře z dotačn�
 **Hlavní kontakt**: info@proarc.cz
 
 Vývoj projektu koordinuje Knihovna Akademie věd spolu s Národní knihovnou ČR a Moravskou zemskou knihovnou v Brně. 
-- Ing. Martin Lhoták, Knihovna AV ČR, lhotak@knav.cz.
+- Ing. Martin Lhoták, Knihovna AV ČR, lhotak@knav.cz, hlavní koordinátor.
 - Ing. Petr Kukač, Národní knihovna ČR, petr.kukac@nkp.cz.
 - Ing. Petr Žabička, Moravská zemská knihovna v Brně, petr.zabicka@mzk.cz
 
