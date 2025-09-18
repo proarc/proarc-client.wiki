@@ -1,4 +1,4 @@
-**Aktuální uživatelská příručka je dostupná [online a ke stažení zde](https://docs.google.com/document/d/1DSgSj7YCs_XXPynVMM-wxEbEnkDsRY28/edit).**
+**Aktuální uživatelská příručka je dostupná [na webové stránce ProArc.cz](https://proarc.cz/).**
   
 Příručka popisuje výhradně práci v uživatelském prostředí, tzv. klientovi. Vlastní nastavení [jádra systému](https://github.com/proarc/proarc/wiki) i [klienta](https://github.com/proarc/proarc-client/wiki/Nasazen%C3%AD-klienta) provádějí administrátoři a je popsáno na GitHub Wiki. Na stejném místě jsou vystaveny ke stažení průběžně vydávané aktualizované verze ProArcu. Příručka je průběžně upravována a doplňována v souladu se změnami aplikace.
 
