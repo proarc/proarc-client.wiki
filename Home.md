@@ -8,7 +8,7 @@ Systém je volně dostupný pod licencí [GNU GPLv3](https://github.com/proarc/p
 - [klientské aplikace](https://github.com/proarc/proarc-client/) ([technická dokumentace](https://github.com/proarc/proarc-client/wiki)).
 
 **Poslední stabilní verze**
-* [Jádro 4.2.9](https://github.com/proarc/proarc/releases/tag/v4.2.9)
+* [Jádro 4.2.10](https://github.com/proarc/proarc/releases/tag/v4.2.10)
 * [Klient 2.3.5](https://github.com/proarc/proarc-client/releases/tag/v2.3.5)
 
 ## Podporované typy dokumentů
