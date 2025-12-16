@@ -62,6 +62,6 @@ Financování vývoje je průběžně hrazeno zejména díky podpoře z dotačn�
 
 Vývoj projektu koordinuje Knihovna Akademie věd spolu s Národní knihovnou ČR a Moravskou zemskou knihovnou v Brně. 
 - Ing. Martin Lhoták, Knihovna AV ČR, lhotak@knav.cz, hlavní koordinátor,
-- Národní knihovna ČR,
+- Bc. Petra Burdová, Národní knihovna ČR, petra.burdova@nkp.cz,
 - Ing. Petr Žabička, Moravská zemská knihovna v Brně, petr.zabicka@mzk.cz
 
