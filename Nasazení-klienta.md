@@ -1,174 +1,188 @@
 # Nasazení klienta
 
 ## Instalace
-1. Stáhněte zip archiv
-[zde](https://github.com/proarc/proarc-client/releases/download/v1.0.9/proarc-frontend.zip)
 
-2. Obsah archivu nahrajte do složky, na kterou máte nasměrovaný web server s doménou pro klienta.
+1. Na stránce [Releases](https://github.com/proarc/proarc-client/releases) vyberte verzi klienta, která odpovídá nasazené verzi ProArc API, a stáhněte archiv `proarc-frontend.zip`.
+2. Obsah archivu nahrajte do kořenového adresáře webu, ze kterého bude klient dostupný.
+3. Nastavte adresu ProArc API v souboru `assets/shared/globals.js`.
+4. Nastavte webový server tak, aby předával požadavky na `/api` do ProArc API a neexistující cesty klienta směroval na `/index.html`.
+
+Distribuční archiv je připravený pro provoz v kořenové cestě samostatné domény, například `https://proarc.example.cz/`.
 
 ## Konfigurace klienta
-Ve složce `/assets/` vytvořte složku `shared`, kde budete mít všechny vlastní lokální soubory, zejména:
-*  `/assets/shared/globals.js` - konfigurační soubor
 
-### globals.js
+Konfigurace se načítá ve třech vrstvách:
 
-V souboru u `/assets/shared/globals.js` nastavte hodnoty
-* **APP_GLOBAL.proarcUrl** URL ProArcu, např. "http://proarc.inovatika.dev/api"
-* **APP_GLOBAL.ga** Google Analytics Tracking Id, např. "UA-159265713-1"
+1. `assets/shared/globals.js` určí adresu ProArc API.
+2. `assets/config.json5` obsahuje výchozí konfiguraci dodanou s klientem.
+3. Volitelný externí soubor načtený přes ProArc API přepíše výchozí konfiguraci.
 
-Následující hodnoty nejsou povinné. Všechny mají své výchozí hodnoty.
+Pro místní úpravy je doporučená třetí možnost. Externí konfigurační soubor leží mimo instalaci klienta, takže se při aktualizaci distribučního archivu nepřepíše. Soubor `assets/config.json5` lze upravit přímo, při další instalaci klienta je ale nutné tyto změny přenést ručně.
 
-* **APP_GLOBAL.exports** seznam dostupných exportů 
-* **APP_GLOBAL.organizations** seznam dostupných organizací ([Dokumentace](https://docs.google.com/spreadsheets/d/1dTwirnEImuZ5WNGPUFtyLIIQa_T1yeqPeByFuF3SkpU/edit?usp=sharing) dostupných exportů s vazbou na modely)
-* **APP_GLOBAL.models** seznam dostupných modelů (nevyplňuje, pokud chcete všechny) 
-* **APP_GLOBAL.defaultModel** výchozí model
-* **APP_GLOBAL.showCommentEditor** zobrazovat editor s poznámkou
-* **APP_GLOBAL.pageTypes** seznam typů stránky
-* **APP_GLOBAL.topPageTypes** seznam výchozích preferovaných typů stránky
-* **APP_GLOBAL.languages** seznam jazyků
-* **APP_GLOBAL.topLanguages** seznam výchozích preferovaných jazyků
-* **APP_GLOBAL.locations** seznam míst uložení
-* **APP_GLOBAL.topLocations** seznam výchozích preferovaných míst uložení
-* **APP_GLOBAL.identifiers** seznam identifikátorů
-* **APP_GLOBAL.topIdentifiers** seznam výchozích preferovaných identifikátorů
-* **APP_GLOBAL.showWorkflow** zobrazovat záměry v navbaru
-* **APP_GLOBAL.pagePositions** seznam pozice stran  
+### Adresa ProArc API
 
-### Příklad konfigurace
+V souboru `assets/shared/globals.js` nastavte `APP_GLOBAL.proarcUrl`:
 
-```
+```js
 var APP_GLOBAL = {
-    proarcUrl: "http://proarc.inovatika.dev/api",   
-    ga: "UA-159265713-1",
-    exports:[
-
-        'archive',
-        'archive_stt',
-        'kramerius',
-        'ndk_psp',
-        'datastream_full',
-        'datastream_raw',
-        'cejsh',
-        'crossref',
-        'kwis'
-    ],
-    organizations: [
-        'ABA007',
-        'BOA001',
-        'ABA010',
-        'ABA012',
-        'HKA001',
-        'ABE301',
-        'ABG001',
-        'ABD068',
-        'ABD103',
-        'PAG001',
-        'JIG001',
-        "Inovatika"
-    ],
-    models: [
-        'model:ndkperiodical',
-        'model:ndkperiodicalvolume',
-        'model:ndkperiodicalissue',
-        'model:ndkperiodicalsupplement',
-        'model:ndkarticle',
-        'model:ndkpicture',
-        'model:ndkmonographtitle',
-        'model:ndkmonographvolume',
-        'model:ndkmonographsupplement',
-        'model:ndkchapter',
-        'model:ndkmap',
-        'model:ndksheetmusic',
-        'model:ndkpage',
-        'model:page',
-        'model:oldprintomnibusvolume',
-        'model:oldprintmonographtitle',
-        'model:oldprintvolume',
-        'model:oldprintsupplement',
-        'model:oldprintchapter',
-        'model:oldprintgraphics',
-        'model:oldprintmap',
-        'model:oldprintsheetmusic',
-        'model:oldprintpage',
-        'model:ndkeperiodical',
-        'model:ndkeperiodicalvolume',
-        'model:ndkeperiodicalissue',
-        'model:ndkearticle',
-        'model:ndkemonographtitle',
-        'model:ndkemonographvolume',
-        'model:ndkechapter',
-        'model:ndkphonographcylinder',
-        'model:ndkmusicdocument',
-        'model:ndksong',
-        'model:ndktrack',
-        'model:ndkaudiopage',
-        'model:chronicletitle',
-        'model:chroniclevolume',
-        'model:chroniclesupplement',
-        'model:bdmarticle'
-    ],
-    defaultModel: 'model:ndkmonographvolume',
-    showCommentEditor: false,
-    showWorkflow: true,
-    topPageTypes: [
-        'normalPage',
-        'blank'
-    ],
-    topLanguages: ['cze', 'ger', 'lat'],
-    languages: ['cze', 'eng', 'fre', 'heb', 'ita', 'pol', 'por', 'rus', 'gre', 'slo', 'grc', 'spa', 'mul', 'zxx'],
-    topLocations: ['BOA001', 'ABA000'],
-    identifiers: [ 'barcode', 'issn', 'isbn', 'ccnb', 'uuid', 'urnnbn', 'oclc', 'sysno', 'permalink', 'sici', 'id', 'localId'],
-    pagePositions: [ 'left_right', 'right_left', 'left', 'right', 'singlePage']
+    proarcUrl: "/api"
 }
 ```
 
+Relativní adresa `/api` je doporučená, pokud klient i API zpřístupňuje stejný webový server. Server musí tuto cestu předávat do kontextu, ve kterém běží ProArc API, obvykle `/proarc`.
 
-## Konfigurace web serveru
-Je potřeba přesměrovat všechny requesty na neexistující stránky na stránku /index.html (aplikace se ve skutečnosti skládá pouze z této jediné stránky).
+Použít lze také absolutní adresu:
 
-### Apache
-V adresáři s aplikací vytvořit soubor .htaccess s následujícím obsahem
-
+```js
+var APP_GLOBAL = {
+    proarcUrl: "https://proarc-api.example.cz/proarc"
+}
 ```
+
+Při provozu klienta a API na různých doménách je nutné správně nastavit CORS, cookies a HTTPS. Varianta s relativní adresou a reverzní proxy je proto obvykle jednodušší.
+
+### Externí konfigurace
+
+V konfiguraci ProArc API `proarc.cfg` nastavte cestu k lokálnímu souboru s konfigurací klienta:
+
+```properties
+proarc.client.path.config=/cesta/ke/config.json5
+```
+
+Cesta se vyhodnocuje na serveru, kde běží ProArc API. Proces ProArc API musí mít právo soubor číst. Název souboru není předepsaný, jeho obsah ale musí být platný [JSON5](https://json5.org/).
+
+Klient při inicializaci načte soubor přes ProArc API a jeho hodnotami přepíše výchozí nastavení z `assets/config.json5`. Externí soubor proto může obsahovat pouze hodnoty, které se mají lokálně změnit:
+
+```json5
+{
+  primaryColor: "#456aa5",
+  accentColor: "#aa0000",
+
+  organizations: [
+    "ABA007"
+  ],
+
+  defaultModel: "model:ndkmonographvolume",
+  showWorkflow: true,
+  showLogoutCounter: true,
+  showFooter: true
+}
+```
+
+Konfigurace se slučuje pouze podle vlastností na první úrovni. Hodnota uvedená v externím souboru nahradí celou původní hodnotu. Například pole `models`, `exports` nebo `profiles` se nepřidává k výchozímu poli, ale nahradí ho celé.
+
+Aktuální výchozí hodnoty a úplný seznam používaných voleb jsou v souboru [`src/assets/config.json5`](https://github.com/proarc/proarc-client/blob/master/src/assets/config.json5) ve zdrojovém kódu klienta.
+
+### Nejčastější volby
+
+#### Vzhled
+
+* `primaryColor`, `accentColor`, `warnColor` - základní barvy klienta
+* `darkTheme` - zapnutí tmavého motivu
+* `cssVars` - lokální přepsání CSS proměnných
+* `navbarColor` - barva navigačního panelu
+
+#### Dostupné funkce
+
+* `showCommentEditor` - zobrazení editoru poznámky
+* `showWorkflow` - zobrazení workflow v navigaci
+* `showLogoutCounter` - zobrazení zbývajícího času přihlášení
+* `showFooter` - zobrazení patičky
+* `showPageIndex` - zobrazení indexu strany
+* `showPageIdentifiers` - zobrazení identifikátorů strany
+* `searchExpandTree` - výchozí rozbalení stromu ve vyhledávání
+* `showSearchProcessor` - zobrazení zpracovatele ve vyhledávání
+
+#### Modely, exporty a procesy
+
+* `models` - dostupné modely
+* `defaultModel` - výchozí model
+* `exports` - dostupné typy exportu
+* `profiles` - dostupné procesní profily
+* `allowedCopyModels` - modely, které lze kopírovat
+* `expandedModels` - modely, které se mají ve stromu automaticky rozbalovat
+* `modelChanges` - povolené převody mezi modely a jejich API operace
+
+#### Metadata a číselníky
+
+* `organizations` - dostupné organizace
+* `pageTypes`, `topPageTypes` - typy stran a preferované typy
+* `languages`, `topLanguages` - jazyky a preferované jazyky
+* `topLocations` - preferovaná místa uložení
+* `identifiers`, `topIdentifiers` - identifikátory a preferované identifikátory
+* `pagePositions` - pozice stran
+* `chronicleIdentifiers`, `oldprintIdentifiers`, `eDocumentIdentifiers`, `musicDocumentIdentifiers` - identifikátory pro jednotlivé skupiny dokumentů
+* `roleCodes` - dostupné kódy rolí
+* `donators` - dostupné hodnoty donátora
+
+## Konfigurace webového serveru
+
+Klient používá směrování na straně prohlížeče. Webový server proto musí všechny požadavky na neexistující soubory vracet jako `/index.html`. Při doporučeném nastavení `proarcUrl: "/api"` musí zároveň předávat cestu `/api` do ProArc API.
+
+### Apache HTTP Server
+
+Příklad virtuálního serveru:
+
+```apache
+<VirtualHost *:443>
+    ServerName proarc.example.cz
+    DocumentRoot "/var/www/proarc-client"
+
+    ProxyPass        /api http://127.0.0.1:8080/proarc
+    ProxyPassReverse /api http://127.0.0.1:8080/proarc
+    ProxyPassReverseCookiePath /proarc /api
+
+    <Directory "/var/www/proarc-client">
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    SSLEngine on
+    SSLCertificateFile /cesta/k/fullchain.pem
+    SSLCertificateKeyFile /cesta/k/privkey.pem
+</VirtualHost>
+```
+
+Je nutné mít zapnuté moduly `proxy`, `proxy_http`, `rewrite` a pro HTTPS také `ssl`.
+
+V kořenovém adresáři klienta vytvořte `.htaccess`:
+
+```apache
 RewriteEngine On
 
-# If the request is a file, folder or symlink that exists, serve it up
-RewriteCond %{REQUEST_FILENAME} -s [OR]
-RewriteCond %{REQUEST_FILENAME} -l [OR]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^(.+)$ - [S=1]
+RewriteRule ^ - [L]
 
-# otherwise, serve your index.html app
-RewriteRule ^(.+)$ /index.html
+RewriteRule ^ index.html [L]
 ```
 
 ### Nginx
-V /etc/nginx/sites-enabled/default
-Přidat do definice serveru:
 
-```
-location / {
-  try_files $uri $uri/ /index.html;
-}
-```
-
-Např.
-```
+```nginx
 server {
-  listen 80 default_server;
-  listen [::]:80 default_server;
-  root /home/kramerius/client;
-  index index.html;
-  server_name kramerius.example.com;
-  location / {
-    try_files $uri $uri/ /index.html;
-  }
+    listen 443 ssl;
+    server_name proarc.example.cz;
+
+    root /var/www/proarc-client;
+    index index.html;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:8080/proarc/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cookie_path /proarc /api;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    ssl_certificate /cesta/k/fullchain.pem;
+    ssl_certificate_key /cesta/k/privkey.pem;
 }
 ```
 
-
-
-
-
-
-
+Adresu `127.0.0.1:8080` v příkladech nahraďte skutečnou adresou ProArc API. Pokud API běží v kontejneru, použijte název služby a její interní port, například `http://proarc:8080/proarc`.
