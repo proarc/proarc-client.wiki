@@ -1,5 +1,3 @@
-# Nasazení klienta
-
 ## Instalace
 
 1. Na stránce [Releases](https://github.com/proarc/proarc-client/releases) vyberte verzi klienta, která odpovídá nasazené verzi ProArc API, a stáhněte archiv `proarc-frontend.zip`.
